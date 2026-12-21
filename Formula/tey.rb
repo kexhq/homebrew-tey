@@ -95,9 +95,10 @@ class Tey < Formula
       #
       # The revision needs no help here: --HEAD is a git checkout, so CMake
       # reads it from the tree. Only the date has to be supplied.
+      build_date = Time.now.utc.strftime("%Y-%m-%d")
       args = std_cmake_args + [
         "-DCMAKE_INSTALL_PREFIX=#{libexec}/kex-toolchain",
-        "-DKEX_BUILD_DATE=#{Time.now.utc.strftime("%Y-%m-%d")}",
+        "-DKEX_BUILD_DATE=#{build_date}",
       ]
 
       system "cmake", "-S", ".", "-B", "build", *args
