@@ -38,8 +38,8 @@ class Tey < Formula
   # architecture-independent: one small archive serves every platform. It sits
   # above `license` because that is the component order `brew audit` enforces.
   # <<STABLE-TEY
-  url "https://github.com/kexhq/kex/releases/download/v0.3.4/tey-0.2.0.tar.gz"
-  sha256 "759df2dfbada0672520085e8a85b6c42c3584f575a53683e05e2ac04687891f1"
+  url "https://github.com/kexhq/kex/releases/download/v0.4.0/tey-0.2.1.tar.gz"
+  sha256 "9fa6baca20a9c6a51ce1ecd36d67765be1c10ce05a7fdcc40a3c382076415190"
   # STABLE-TEY>>
 
   license "MIT"
@@ -94,19 +94,19 @@ class Tey < Formula
   # <<STABLE-KEX
   resource "kex" do
     on_macos do
-      url "https://github.com/kexhq/kex/releases/download/v0.3.4/kex-0.3.4-macos-arm64.tar.gz"
-      sha256 "33ba05a8f42877d264db4b93d4627638a96ca02aefaf18f922a34a4e62ff28fc"
+      url "https://github.com/kexhq/kex/releases/download/v0.4.0/kex-0.4.0-macos-arm64.tar.gz"
+      sha256 "57b3961aebedc1e74e655e3b365972d3480b6aecee1e60d63c4aaeb58fb53d37"
     end
 
     on_linux do
       on_arm do
-        url "https://github.com/kexhq/kex/releases/download/v0.3.4/kex-0.3.4-linux-arm64.tar.gz"
-        sha256 "359932b7ec04612200e6e63a8973a8eba705801c66967b9afb5bf69c2b689c76"
+        url "https://github.com/kexhq/kex/releases/download/v0.4.0/kex-0.4.0-linux-arm64.tar.gz"
+        sha256 "520b4bc413397015c0f79b6096fc70fb96b5e0bc3ade6db90cdc786768dcc50e"
       end
 
       on_intel do
-        url "https://github.com/kexhq/kex/releases/download/v0.3.4/kex-0.3.4-linux-x86_64.tar.gz"
-        sha256 "6c1a3ce25e7d9a5d8adac813d657678570859b8820e224af0d3fb2a82780cb11"
+        url "https://github.com/kexhq/kex/releases/download/v0.4.0/kex-0.4.0-linux-x86_64.tar.gz"
+        sha256 "e5a227ade066988042f3636a390ed96413aff6b63e00e1cb6fa57bb76c382058"
       end
     end
   end
@@ -201,8 +201,10 @@ class Tey < Formula
     # And tey compiles with the same one. `new`, not `init`: since Tey 0.2.0
     # `init` adopts the directory you are standing in (as `git init` does) and
     # only `new` creates one — after an `init demo` there is no demo/ to cd
-    # into, which is how this test went red on the 0.3.4 bump.
-    system bin/"tey", "new", "demo"
+    # into, which is how this test went red on the 0.3.4 bump. `--app`: since
+    # Tey 0.2.1 `new` asks which kind of package to create, and waits for an
+    # answer.
+    system bin/"tey", "new", "demo", "--app"
     assert_equal "Hello from demo!\n", shell_output("cd demo && #{bin}/tey run")
 
     # Taking it into the Tey home is offline and needs no network.
