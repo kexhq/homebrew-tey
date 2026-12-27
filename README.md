@@ -11,6 +11,10 @@ brew install kexhq/tey/tey
 kex --version
 ```
 
+On Linux this needs glibc 2.38 or newer (Ubuntu 24.04, Debian 13, Fedora 39 or
+later), because the published compiler is built against it. On an older system
+`brew install` stops and says so.
+
 The keg puts two commands on PATH — `tey`, and `kex`, which is **Tey's
 dispatcher rather than a compiler**. It runs whichever toolchain Tey has
 selected, so there is only ever one `kex` command and Tey decides what it means.
