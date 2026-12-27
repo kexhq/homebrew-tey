@@ -1,4 +1,29 @@
 class Tey < Formula
+  # The published Linux compiler is built on Ubuntu 24.04 and loads the system's
+  # own C library, not the newer glibc Homebrew may install beside it. On an
+  # older system the install used to succeed and leave a `kex` that could not
+  # start ("version `GLIBC_2.38' not found").
+  class GlibcRequirement < Requirement
+    fatal true
+
+    satisfy(build_env: false) do
+      next true unless OS.linux?
+
+      version = OS::Linux::Glibc.system_version
+      version.null? || version >= "2.38"
+    end
+
+    def message
+      <<~EOS
+        Kex's Linux release needs glibc 2.38 or newer, and this system has #{OS::Linux::Glibc.system_version}.
+        Ubuntu 24.04, Debian 13 and Fedora 39 are the first releases with it.
+
+        On this system you can run Kex with Docker instead:
+          docker run --rm -it ghcr.io/kexhq/kex:latest-slim
+      EOS
+    end
+  end
+
   desc "Package and Kex toolchain manager"
   homepage "https://github.com/kexhq/kex"
 
@@ -28,6 +53,11 @@ class Tey < Formula
     depends_on "cmake" => :build
     depends_on "boost"
   end
+
+  # Only a released archive needs it: --HEAD compiles Kex against the libraries
+  # that are here. Not a `stable do` block, because `brew style` would then want
+  # the url above inside it, where the release workflow does not write it.
+  stable.depends_on GlibcRequirement
 
   # Tey needs only erlang. The rest are for the Kex it installs: a released
   # archive links them dynamically, by soname, so they have to be here before
