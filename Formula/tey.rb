@@ -201,8 +201,10 @@ class Tey < Formula
     # And tey compiles with the same one. `new`, not `init`: since Tey 0.2.0
     # `init` adopts the directory you are standing in (as `git init` does) and
     # only `new` creates one — after an `init demo` there is no demo/ to cd
-    # into, which is how this test went red on the 0.3.4 bump.
-    system bin/"tey", "new", "demo"
+    # into, which is how this test went red on the 0.3.4 bump. `--app`: since
+    # Tey 0.2.1 `new` asks which kind of package to create, and waits for an
+    # answer.
+    system bin/"tey", "new", "demo", "--app"
     assert_equal "Hello from demo!\n", shell_output("cd demo && #{bin}/tey run")
 
     # Taking it into the Tey home is offline and needs no network.
