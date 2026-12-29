@@ -38,8 +38,8 @@ class Tey < Formula
   # architecture-independent: one small archive serves every platform. It sits
   # above `license` because that is the component order `brew audit` enforces.
   # <<STABLE-TEY
-  url "https://github.com/kexhq/kex/releases/download/v0.4.0/tey-0.2.1.tar.gz"
-  sha256 "9fa6baca20a9c6a51ce1ecd36d67765be1c10ce05a7fdcc40a3c382076415190"
+  url "https://github.com/kexhq/kex/releases/download/v0.4.1/tey-0.2.2.tar.gz"
+  sha256 "95c8a6c98ec908c77e42cfda1e4f4829fc7de010b33fbd0635ef25b317475025"
   # STABLE-TEY>>
 
   license "MIT"
@@ -94,19 +94,19 @@ class Tey < Formula
   # <<STABLE-KEX
   resource "kex" do
     on_macos do
-      url "https://github.com/kexhq/kex/releases/download/v0.4.0/kex-0.4.0-macos-arm64.tar.gz"
-      sha256 "57b3961aebedc1e74e655e3b365972d3480b6aecee1e60d63c4aaeb58fb53d37"
+      url "https://github.com/kexhq/kex/releases/download/v0.4.1/kex-0.4.1-macos-arm64.tar.gz"
+      sha256 "d08e886005c81ca22884013424aa83fd332f113d2da645883fd16aad872c7b6c"
     end
 
     on_linux do
       on_arm do
-        url "https://github.com/kexhq/kex/releases/download/v0.4.0/kex-0.4.0-linux-arm64.tar.gz"
-        sha256 "520b4bc413397015c0f79b6096fc70fb96b5e0bc3ade6db90cdc786768dcc50e"
+        url "https://github.com/kexhq/kex/releases/download/v0.4.1/kex-0.4.1-linux-arm64.tar.gz"
+        sha256 "09a1ba84f47fc95292cdae3b5547215f88254d0386634689a326053ed9adbe15"
       end
 
       on_intel do
-        url "https://github.com/kexhq/kex/releases/download/v0.4.0/kex-0.4.0-linux-x86_64.tar.gz"
-        sha256 "e5a227ade066988042f3636a390ed96413aff6b63e00e1cb6fa57bb76c382058"
+        url "https://github.com/kexhq/kex/releases/download/v0.4.1/kex-0.4.1-linux-x86_64.tar.gz"
+        sha256 "55186640569a5e42dcb73b11d81f9678f93396e645e367cce6777dd09df85b2d"
       end
     end
   end
